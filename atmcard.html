@@ -1,0 +1,58 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Realistic Card Flip</title>
+<link rel="stylesheet" href="atmcard.css">
+ 
+</head> 
+ 
+<body> 
+ 
+<div class="container"> 
+  <div class="card" id="card"> 
+ 
+    <!-- FRONT --> 
+    <div class="side front"> 
+      <div class="bank">OPAY</div> 
+ 
+      <div class="chip"></div> 
+ 
+      <div class="number">5399 87•• •••• 1234</div> 
+ 
+      <div class="bottom"> 
+        <div> 
+          <div style="font-size:10px;">CARD HOLDER</div> 
+          <div>JOHNSON</div> 
+        </div> 
+ 
+        <div> 
+          <div style="font-size:10px;">EXPIRES</div> 
+          <div>08/99</div> 
+        </div> 
+      </div> 
+    </div> 
+ 
+    <!-- BACK --> 
+    <div class="side back"> 
+      <div class="stripe"></div> 
+ 
+      <div class="cvv-label">CVV</div> 
+      <div class="cvv-box">444</div>
+    </div> 
+ 
+  </div> 
+ 
+  <div class="hint">Tap card to flip 💳</div> 
+</div> 
+ 
+<script> 
+  const card = document.getElementById("card"); 
+ 
+  card.addEventListener("click", () => { 
+    card.classList.toggle("flip"); 
+  }); 
+</script> 
+ 
+</body> 
+</html>
