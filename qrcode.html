@@ -1,0 +1,73 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+  <title>Modern QR Code</title> 
+  <style> 
+    body { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      background: #0f172a; 
+      font-family: sans-serif; 
+    } 
+ 
+    #qr { 
+      padding: 20px; 
+      background: white; 
+      border-radius: 16px; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+    } 
+  </style> 
+</head> 
+<body> 
+ 
+<div id="qr"></div> 
+ 
+<script type="module"> 
+  import QRCodeStyling from "https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/+esm"; 
+ 
+  const qrCode = new QRCodeStyling({ 
+    width: 250, 
+    height: 250, 
+    data: "https://youtube.com/@codekinda", 
+    image: "https://upload.wikimedia.org/wikipedia/commons/7/75/YouTube_social_white_squircle_%282017%29.svg", 
+    dotsOptions: { 
+      color: "#1e293b", 
+      type: "rounded" 
+    }, 
+    backgroundOptions: { 
+      color: "#ffffff" 
+    }, 
+    imageOptions: { 
+      crossOrigin: "anonymous", 
+      margin: 10 
+    }, 
+    cornersSquareOptions: { 
+      type: "extra-rounded", 
+      color: "#0f172a" 
+    } 
+  }); 
+ 
+  qrCode.append(document.getElementById("qr")); 
+</script> 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body> 
+</html>

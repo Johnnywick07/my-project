@@ -1,0 +1,48 @@
+*{
+    font-family: cursive;
+}
+
+html{
+    font-size: 22px
+}
+
+body{
+    font-size: 22px;
+}
+main{
+    font-family: monospace;
+}
+
+button, input, textarea,select{
+    font: inherit;
+}
+
+h1,h2 {
+    color: blue;
+    font-size: 40px;
+    font-family: Helvertica, monospace;
+    
+}
+.blue-test2{
+    background-color: aqua;
+    border-width: 5px;
+    border-style: solid;
+    border-radius: 10px;
+}
+p {
+    color: purple;
+    background-color: aqua;
+
+}
+
+nav{
+    text-transform: uppercase;
+    background-color: gold;
+}
+.blue-test{
+    color: silver;
+}
+
+#second{
+    font-style: italic;
+}

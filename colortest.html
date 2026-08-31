@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+   
+    <style>
+        .red-text{
+            color: #F00;
+        }
+        .green-text{
+            color: #0F0;
+        }
+        .dodger-blue-text{
+            color: #1E9;
+        }
+        .orange-text{
+            color: #FF5;
+        }
+        body{
+            background-color: rgb(0, 0, 0);
+        }
+    </style>
+
+<h1 class="red-text"> i am red!</h1>
+
+<h1 class="green-text"> i am green!</h1>
+
+<h1 class="dodger-blue-text"> i am dodger blue!</h1>
+    <h1 class="orange-text"> i am orange!</h1>
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+<style>
+    .dl{
+        background:lightskyblue;
+        grid-area: header;
+    }
+
+    .d2{
+        background: lightsalmon;
+        grid-area: advert ;
+    }
+
+    .d3{
+        background: paleturquoise;
+        grid-area: content;
+    }
+
+    .d4{
+        background: lightpink;
+        grid-area: footer;
+    }
+    
+
+    .container{
+        font-size: 1.5cm;
+        min-height: 300px;
+        width: 100%;
+        background: lightgray;
+        display: grid;
+        grid-template-columns:  1fr;
+        grid-template-rows:50px auto 1fr auto;
+        grid-gap: 10px;
+        grid-template-areas: none
+        "header"
+        "advert"
+        "content"
+        "footer";
+    }
+
+
+
+    @media (min-width: 300px){
+        .container{
+            grid-template-columns: auto 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas: 
+            "advert header"
+            "advert content"
+            "advert footer";
+        }
+    }
+
+
+    @media (min-width: 400px){
+        .container{
+           
+            grid-template-areas: 
+            "header header"
+            "advert content"
+            "footer footer";
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="dl">1</div>
+    <div class="d2">2</div>
+    <div class="d3">3</div>
+    <div class="d4">4</div>
+   
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+
+<style>
+    #box-container {
+        background: red;
+         display: flex;
+         width: 50%;
+        height: 500px;
+        flex-wrap: wrap;
+     
+      
+        
+       
+    }
+
+
+    #box-1 {
+        background-color: dodgerblue;
+        width: 25%;
+        height: 100%;
+        flex-basis: 10em;
+    }
+
+
+    #box-2 {
+        background-color: orangered;
+        width: 25%;
+        height: 100%;
+        flex-basis: 15em;
+        
+    }
+    
+    #box-3{
+        background-color: purple;
+        width: 25%;
+        height: 100%;
+      
+        align-self: flex-end;
+    }
+
+    #box-4{
+        background-color: yellow;
+        width: 25%;
+        height: 100%;
+        align-self: flex-start;
+}
+</style>
+<div id="box-container">
+    <div id="box-1"></div>
+    <div id="box-2"></div>
+    <div id="box-3"></div>
+    <div id="box-4"></div>
+    <div id="box-5"></div>
+</div>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+

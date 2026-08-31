@@ -3,10 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test page</title>
+    <title>Student Timetable</title>
+    <style>
+        table, th, td  {
+            border: 2px solid
+        }
+    </style>
 </head>
 <body>
-    <nav><a href="index.html">page</a></nav>
-    <p>My test page</p>
+   
+    <table> 
+        <caption> BELLS SCHOOL <br><hr></caption> 
+        <thead>
+       <tr>
+        <th scope="row">Time </th>
+        <td>8:30 - 9:20 </td>
+        <td> 9:20 - 10:10</td>
+        <td>10:10 - 10:30</td>
+        <td> 10:30 - 11:20</td>
+        <td>11:20 - 12:10</td>
+        <td>12:10 - 1:00</td>
+        <td>1:00 - 1:50</td>
+        <td>2:00</td>
+
+       </tr>
+       </thead>
+       <tbody>
+       <tr>
+        <th scope="row">Monday</td>
+        <td>Mathematics</td>
+        <td>English</td>
+         <td rowspan="5">  SHORT BREAK</td>
+         <td>Biology</td>
+          <td rowspan="5">LUNCH</td>
+          <td>Chemistry</td>
+          <td>Chemistry</td>
+          <td rowspan="5"> CLOSING TIME</td>
+          
+          
+       </tr>
+       <tr>
+        <th scope="row">Tueday</th>
+        <td>Mathematics</td>
+        <td>English</td>
+         <td>Physics</td>
+          <td>Biology</td>
+           <td>Chemistry</td>
+            
+       </tr>
+       <tr>
+        <th scope="row">Wednesday</th>
+        <td>Mathematics</td>
+        <td>English</td>
+        <td>Physics</td>
+        <td>Biology</td>
+        <td>Chemistry</td>
+        </tr>
+           
+
+       <tr>
+        <th scope="row">Thursday</td>
+        <td>Mathematics</td>
+        <td>English</td>
+        <td>Physics</td>
+        <td>Biology</td>
+        <td>Chemistry</td>  
+       </tr>
+
+       <tr>
+        <th scope="row">Friday</th>
+        <td>Mathematics</td>
+         <td>English</td>
+          <td>Physics</td>
+           <td>Biology</td>
+            <td>Chemistry</td>
+       </tr>
+       </tbody>
+       
+    </table>
 </body>
 </html>

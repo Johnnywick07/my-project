@@ -1,0 +1,42 @@
+body{
+    background-color: white
+}
+
+main {
+    max-width: 600px;
+    margin: auto;
+    height: 80px;
+    border-radius: 80px;
+    transform: translateY(50%);
+}
+
+main > div{
+    display: inline-block;
+}
+
+
+
+.left-hand-item{
+    width: 600px;
+    height: 100px;
+    padding: 60px;
+    
+
+}
+
+ .img{
+        height: 60px;
+        width: 60px;
+    }
+
+.right-hand-item{
+    width: 600px;
+    padding: 60px;
+    
+}
+
+
+
+
+
+

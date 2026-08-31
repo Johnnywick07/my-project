@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Editor</title>
+</head>
+<body>
+    
+</body>
+</html>
+
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+}
+
+.container{
+  margin-top:40px;
+}
+
+img{
+  max-width:300px;
+  border-radius:10px;
+  margin:20px 0;
+}
+
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.controls{
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1> Image Editor</h1>
+
+<div class="container">
+
+<input type="file" id="upload"><br>
+
+<img id="preview" src="litecion image 1.jpeg" width="100">
+
+<div class="controls">
+
+<button onclick="setFilter('grayscale(100%)')">Black & White</button>
+<button onclick="setFilter('blur(5px)')">Blur</button>
+<button onclick="setFilter('brightness(150%)')">Bright</button>
+<button onclick="resetImage()">Reset</button>
+
+<br><br>
+
+<button onclick="downloadImage()">Download</button>
+
+</div>
+
+</div>
+
+<script>
+
+const upload = document.getElementById("upload");
+const preview = document.getElementById("preview");
+
+upload.addEventListener("change", function(){
+  const file = upload.files[0];
+  preview.src = URL.createObjectURL(file);
+});
+
+function setFilter(filter){
+  preview.style.filter = filter;
+}
+
+function resetImage(){
+  preview.style.filter = "none";
+}
+
+// Download image (simple version)
+function downloadImage(){
+  const link = document.createElement("a");
+  link.href = preview.src;
+  link.download = "edited-image.png";
+  link.click();
+}
+
+</script>
+
+</body>
+</html>

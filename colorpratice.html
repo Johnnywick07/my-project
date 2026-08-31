@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <style>
+     *{
+         background: #ff0;
+     }
+  
+    .item1{background:lightskyblue;}
+    
+    .item2{background: lightsalmon;}
+    .item3{background: paleturquoise;}
+    .item4{background: lightpink;}
+    .item5{ background: palegreen;}
+    .item6{ background: red;}
+
+
+    .container{
+        font-size: 40px;
+        min-height: 300px;
+        padding: 10%;
+        border: 1px solid gold;
+        width: 100%;
+       
+        display: contents;
+        flex-grow: 1 ;
+        flex-shrink: 0;
+
+
+
+        grid-template-columns:  repeat(auto-fill, minmax(60px, 1fr));
+
+        
+        grid-template-rows: 1fr 1fr 1fr;
+        grid-gap: 10px ;
+
+
+        grid-template-areas: 
+        " header header header"
+        " advert content content"
+        "footer footer footer";
+      
+    }
+   
+</style>
+
+<div class="container">
+    <div class="item1">1</div>
+    <div class="item2">2</div>
+     <div class="item3">3</div>
+      <div class="item4">4</div>
+       <div class="item5">5</div>
+   
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<style>
+
+
+.typing{
+    font-size: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid aqua;
+    width: 0;
+    animation: typing 3s steps(20, end)
+    forwards, blink 0.7s infinite;
+
+}
+@keyframes typing{
+Form{ width: 0;} to{width: 19ch;}
+/* match character in text */
+}
+@keyframes blink {
+    50%{ border-color: transparent;}
+}
+</style>
+
+<div class="typing"> Hello wonderful world working on css grid and rows <br>LETS GO
+</div>
+
+
+ 
+</body>
+</html>
+
+
+<!-- justify-items: center; to make text be in the centre and   align-items: end;    grid-area: 3/1/4/4; -->

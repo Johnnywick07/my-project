@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Awesome Website</title>
+    
+    <!-- Optional: Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="">
+   
+
+
+<style>
+       :root{
+      --accent: #0b84ff;
+      --accent-dark: #0570d4;
+      --muted: #6b7280;
+      --card-bg: rgba(255,255,255,0.95);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#eef2ff 0%, #ffffff 35%);
+      color:#0f172a;
+    }
+    
+
+     header {
+            text-align:center;
+            background-color:rgb(21, 202, 202);
+            color:white;
+            padding: 15px;
+        }
+
+
+    @keyframes fadeDown {
+      from { transform: translateY(-12px); opacity:0; }
+      to   { transform: translateY(0); opacity:1; }
+    }
+
+    .container{
+      max-width:920px;
+      margin:24px auto;
+      padding:24px;
+    }
+
+    .card{
+      background: var(--card-bg);
+      border-radius:12px;
+      padding:28px;
+      box-shadow: 0 6px 28px rgba(15,23,42,0.06);
+      border:1px solid rgba(10,20,40,0.03);
+      text-align:center;
+      animation: pop 500ms ease both;
+    }
+
+    @keyframes pop {
+      from { transform: translateY(8px); opacity:0; }
+      to   { transform: translateY(0); opacity:1; }
+    }
+
+    .hero{
+      font-size:18px;
+      margin-bottom:14px;
+      color:#0b1724;
+      font-weight:500;
+    }
+
+    .divider{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(10,20,40,0.12), transparent);
+      margin:22px 0;
+    }
+
+    .bio p{
+      margin:10px 0;
+      color: #18202b;
+    }
+
+    /* Buttons */
+    .actions{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+    }
+
+    .btn{
+      background: linear-gradient(180deg,var(--accent), var(--accent-dark));
+      color:white;
+      border:none;
+      padding:10px 18px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(11,132,255,0.18);
+      transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(11,132,255,0.18); }
+    .btn:active{ transform: translateY(-1px) scale(.995); }
+
+    .btn.secondary{
+      background: white;
+      color: var(--accent-dark);
+      box-shadow: 0 4px 10px rgba(11,132,255,0.06);
+      border:1px solid rgba(11,132,255,0.12);
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;
+      left:0;right:0;top:0;bottom:0;
+      background: rgba(7,12,22,0.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:50;
+      padding:20px;
+    }
+
+    .modal{
+      width:100%;
+      max-width:420px;
+      background:white;
+      border-radius:10px;
+      padding:18px 20px;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.35);
+      transform: translateY(10px);
+      opacity:0;
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .modal.show { transform: translateY(0); opacity:1; }
+    .modal .title{ font-weight:700; color:#0c1b2a; margin-bottom:6px; }
+    .modal small { color:var(--muted); }
+
+    label{ display:block; margin-top:12px; font-size:13px; color:#173040; }
+    input[type="email"], input[type="password"]{
+      width:100%;
+      margin-top:6px;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6eef7;
+      outline:none;
+      font-size:14px;
+      box-sizing:border-box;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 6px 20px rgba(11,132,255,0.06); }
+
+    .row{ display:flex; gap:10px; align-items:center; margin-top:10px; }
+    .row .flex{ flex:1; }
+
+    .small-muted{ font-size:12px; color:var(--muted); margin-top:8px; }
+
+    .pw-toggle{
+      background:transparent;
+      border:none;
+      color:var(--accent-dark);
+      cursor:pointer;
+      font-weight:600;
+      padding:6px 8px;
+      border-radius:6px;
+    }
+
+    .strength{
+      height:8px;
+      background:#eef3fb;
+      border-radius:999px;
+      margin-top:8px;
+      overflow:hidden;
+    }
+
+    .strength > span{
+      display:block;
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg,#ff5f6d,#ffc371);
+      transition: width 220ms ease;
+    }
+
+    .toast{
+      position:fixed;
+      right:18px;
+      top:18px;
+      background: linear-gradient(90deg,#10b981,#059669);
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      box-shadow: 0 8px 24px rgba(6,95,70,0.3);
+      display:none;
+      z-index:90;
+    }
+
+    /* small responsive tweaks */
+    @media (max-width:520px){
+      .card{ padding:20px; border-radius:10px; }
+      .actions { flex-direction:column; }
+      .btn{ width:100%; }
+    }
+
+    </style>
+    </body>
+<body>
+
+    <header>JOHNNYWICK<span style="color:white;font-weight:var(--accent-dark)"> COIN</span></header>
+
+
+<div class="container">
+  <div class="card">
+    <div style="color: #0b84ff;">Welcome and lets win big</div>
+<hr>
+    <div class="divider"></div>
+   
+    <div class="bio">
+      <p> Spin and win big</p>
+      <p> Playing games</p>
+    </div>
+
+    <div class="actions">
+      <button id="#" class="btn secondary">Log in</button>
+      <button id="signupBtn" class="btn">Sign up</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal (Signup) -->
+<div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div id="signupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div>
+      <div class="title" id="modalTitle">Create your account</div>
+      <small>Enter your Gmail and choose a secure password</small>
+    </div>
+
+    <form id="signupForm" novalidate>
+      <label for="email">Email (Gmail)</label>
+      <input id="email" name="email" type="email" placeholder="you@gmail.com" required>
+
+      <label for="password">Password</label>
+      <div class="row">
+        <div class="flex">
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" required minlength="8">
+        </div>
+        <button type="button" id="togglePw" class="pw-toggle" aria-pressed="false">Show</button>
+      </div>
+
+      <div class="strength" aria-hidden="true">
+        <span id="strengthBar" style="width:0%"></span>
+      </div>
+      <div class="small-muted" id="pwHint">Use at least 8 characters; include letters & numbers for stronger password.</div>
+
+      <div style="display:flex;gap:10px; margin-top:16px; justify-content:flex-end;">
+        <button type="button" id="cancelModal" class="btn secondary">Cancel</button>
+        <button type="submit" class="btn">Register</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast">Welcome! Thanks for signing up 🚀</div>
+
+<script>
+  // Elements
+  const signupBtn = document.getElementById('signupBtn');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const signupModal = document.getElementById('signupModal');
+  const cancelModal = document.getElementById('cancelModal');
+  const signupForm = document.getElementById('signupForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const togglePw = document.getElementById('togglePw');
+  const strengthBar = document.getElementById('strengthBar');
+  const toast = document.getElementById('toast');
+  const loginBtn = document.getElementById('loginBtn');
+
+  // Open modal
+  function openModal(){
+    modalBackdrop.style.display = 'flex';
+    signupModal.classList.add('show');
+    modalBackdrop.setAttribute('aria-hidden','false');
+    emailInput.focus();
+  }
+
+  // Close modal
+  function closeModal(){
+    signupModal.classList.remove('show');
+    modalBackdrop.setAttribute('aria-hidden','true');
+    // small timeout for fade
+    setTimeout(()=> modalBackdrop.style.display='none',220);
+  }
+
+  signupBtn.addEventListener('click', openModal);
+  cancelModal.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => {
+    if(e.target === modalBackdrop) closeModal(); // close clicking outside
+  });
+
+  // Prevent the modal from closing when clicking inside
+  signupModal.addEventListener('click', (e) => e.stopPropagation());
+
+  // Toggle password visibility
+  togglePw.addEventListener('click', () => {
+    const shown = passwordInput.type === 'text';
+    passwordInput.type = shown ? 'password' : 'text';
+    togglePw.innerText = shown ? 'Show' : 'Hide';
+    togglePw.setAttribute('aria-pressed', String(!shown));
+  });
+
+  // Simple password strength meter
+  passwordInput.addEventListener('input', () => {
+    const pw = passwordInput.value;
+    let score = 0;
+    if(pw.length >= 8) score += 1;
+    if(/[0-9]/.test(pw)) score += 1;
+    if(/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score += 1;
+    if(/[^A-Za-z0-9]/.test(pw)) score += 1;
+    const widths = [10,35,65,90,100];
+    strengthBar.style.width = widths[score] + '%';
+    // color logic (change gradient)
+    if(score <= 1) strengthBar.style.background = 'linear-gradient(90deg,#ff5f6d,#ffc371)';
+    else if(score === 2) strengthBar.style.background = 'linear-gradient(90deg,#ffb75e,#ffd06b)';
+    else if(score === 3) strengthBar.style.background = 'linear-gradient(90deg,#7bd389,#22c55e)';
+    else strengthBar.style.background = 'linear-gradient(90deg,#10b981,#059669)';
+  });
+
+  // Form submit handling (client-side validation only)
+  signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    // Basic checks
+    if(!email || !email.includes('@') || !email.endsWith('@gmail.com')){
+      alert('Please enter a valid Gmail address (example@gmail.com).');
+      emailInput.focus();
+      return;
+    }
+    if(!password || password.length < 8){
+      alert('Password must be at least 8 characters.');
+      passwordInput.focus();
+      return;
+    }
+
+    // Simulate "saving" the account: use localStorage (demo only)
+    const users = JSON.parse(localStorage.getItem('demo_users') || '[]');
+    users.push({ email, created: new Date().toISOString() });
+    localStorage.setItem('demo_users', JSON.stringify(users));
+
+    // Show success toast and close modal
+    showToast('Welcome! Thanks for signing up 🚀');
+    signupForm.reset();
+    strengthBar.style.width = '0%';
+    closeModal();
+  });
+
+  // Simple toast
+  function showToast(message){
+    toast.innerText = message;
+    toast.style.display = 'block';
+    toast.style.opacity = '1';
+    setTimeout(()=> {
+      toast.style.opacity = '0';
+      setTimeout(()=> toast.style.display='none',400);
+    }, 2400);
+  }
+
+  // Example: loginBtn can open same modal or do something else
+  loginBtn.addEventListener('click', () => {
+    alert('Must have an account. Implement login later.');
+  });
+
+  // Optional: keyboard escape closes modal
+  window.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && modalBackdrop.style.display === 'flex') closeModal();
+  });
+</script>
+
+</body>
+</html>

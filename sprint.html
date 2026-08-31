@@ -1,0 +1,224 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Split Reveal Effect</title> 
+ 
+<style> 
+*{ 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+} 
+ 
+body{ 
+    min-height:100vh; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    background:#050505; 
+    overflow:hidden; 
+    font-family:Arial, sans-serif; 
+} 
+ 
+
+  h1{ 
+           color: #fff;
+           font-size: 10em;
+           white-space: nowrap;
+           text-shadow: 7px 5px 10px blue;
+           overflow: hidden;
+           width: 0;
+			animation: typing 1s steps(10,end) forwards, blink 0.7s infinite;
+				
+        } 
+
+		@keyframes typing{
+			form{ width: 0;} to{width: 19ch;} 
+
+		}
+		@keyframes blink{
+			50% { border-color: transparent;}
+		
+		}
+
+      
+
+.container{ 
+    position:relative; 
+    width:900px; 
+    height:500px; 
+    overflow:hidden; 
+    border-radius:24px; 
+    cursor:pointer; 
+    box-shadow: 
+        0 25px 60px rgba(0,0,0,.5); 
+} 
+ 
+/* Hidden content */ 
+.content{ 
+    position:absolute; 
+    inset:0; 
+    background:url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600") 
+        center/cover; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    z-index:1; 
+ 
+    transition: 
+        transform .8s cubic-bezier(.19,1,.22,1); 
+} 
+ 
+
+
+ 
+/* Doors */ 
+.overlay{ 
+    position:absolute; 
+    top:0; 
+    width:50%; 
+    height:100%; 
+    z-index:5; 
+ 
+    backdrop-filter:blur(8px); 
+ 
+    transition: 
+        transform 1.2s cubic-bezier(.19,1,.22,1); 
+} 
+ 
+.left{ 
+    left:0; 
+    background: 
+        linear-gradient( 
+            to right, 
+            #090909, 
+            #1b1b1b 
+        ); 
+} 
+ 
+.right{ 
+    right:0; 
+    background: 
+        linear-gradient( 
+            to left, 
+            #090909, 
+            #1b1b1b 
+        ); 
+} 
+ 
+/* Metallic shine */ 
+.overlay::before{ 
+    content:""; 
+    position:absolute; 
+    inset:0; 
+ 
+    background: 
+        linear-gradient( 
+            120deg, 
+            transparent 20%, 
+            rgba(255,255,255,.08) 50%, 
+            transparent 80% 
+        ); 
+} 
+ 
+/* Center glowing seam */ 
+.center-line{ 
+    position:absolute; 
+    left:50%; 
+    top:0; 
+    width:3px; 
+    height:100%; 
+ 
+    transform:translateX(-50%); 
+ 
+    background:grey; 
+ 
+    box-shadow: 
+        0 0 20px #fff, 
+        0 0 40px cyan, 
+        0 0 80px cyan; 
+ 
+    z-index:20; 
+ 
+    transition:opacity .5s ease; 
+ 
+    animation:pulse 2s infinite; 
+} 
+ 
+@keyframes pulse{ 
+    0%,100%{ 
+        opacity:.6; 
+    } 
+ 
+    50%{ 
+        opacity:1; 
+    } 
+} 
+</style> 
+</head> 
+<body> 
+ 
+<div class="container"> 
+ 
+    <div class="content"> 
+        <h1>WELCOME</h1> 
+    </div> 
+ 
+    <div class="overlay left"></div> 
+    <div class="overlay right"></div> 
+    <div class="center-line"></div> 
+ 
+</div> 
+ 
+<script> 
+const box = document.querySelector(".container"); 
+const left = document.querySelector(".left"); 
+const right = document.querySelector(".right"); 
+const content = document.querySelector(".content"); 
+const line = document.querySelector(".center-line"); 
+ 
+box.addEventListener("mousemove", (e) => { 
+ 
+    const rect = box.getBoundingClientRect(); 
+    const percent = (e.clientX - rect.left) / rect.width; 
+ 
+    // Door opening amount 
+    const open = 100 + Math.abs(percent - 0.5) * 40; 
+ 
+    left.style.transform = `translateX(-${open}%)`;
+    right.style.transform = `translateX(${open}%)`;
+ 
+    // Image parallax 
+    const moveX = (percent - 0.5) * 40; 
+ 
+    content.style.transform = 
+        scale(1.1) `translateX(${moveX}px)`; 
+ 
+    line.style.opacity = "0"; 
+}); 
+ 
+box.addEventListener("mouseleave", () => { 
+ 
+    left.style.transform = "translateX(0)"; 
+    right.style.transform = "translateX(0)"; 
+ 
+    content.style.transform = "scale(1) translateX(0)"; 
+ 
+    line.style.opacity = "1"; 
+}); 
+</script> 
+ 
+</body> 
+</html>
+
+
+
+
+
+
+
+
+
+ 
